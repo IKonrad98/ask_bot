@@ -1,25 +1,44 @@
 # ask_bot
-Description of the bot "Generator of questions for communication":
 
-Preview
-![scrshot2](https://github.com/EnjoyGray/ask_bot/assets/111348294/f7792842-5f28-4255-95e7-74d0a70af789)
+Telegram bot that generates conversation questions in three modes:
 
-This Telegram bot was created to provide people with interesting questions to discuss and communicate.
-It offers two topics for generating questions: "I've never..." and "Random Question".
+- **I've never...** — personal experience questions
+- **Random question** — questions across art, culture, travel, science and sport
+- **For two** — 150 questions for two people
 
-The topic "I never..." offers questions related to experience and own beliefs.
-This topic can encourage people to share their unusual or interesting life situations that they have never experienced or experienced.
-This opens up an opportunity for communication and exchange of ideas about various life situations.
+Built with Python and Aiogram 2.x. Question banks are JSON files.
 
-The "Random Question" theme generates a variety of questions that can interest users and stimulate their discussion.
-These questions can be related to different areas of life, for example, art, culture, travel, science, sports and much more.
-They are designed to expand the horizons of communication and encourage users to share their thoughts and experiences.
+## Run
 
-The "For two" contains questions for two people who want to know more about each other.
-The section contains 150 questions.
+1. Create a bot with [@BotFather](https://t.me/BotFather) and copy the token.
+2. Install dependencies:
 
-The purpose of this bot is to create an incentive for communication and discussion of various topics among users. 
-It can be a useful tool for people who want to develop communication skills, make new friends or just enjoy interesting conversations.
-The bot provides questions that can spark interesting discussions and broaden the horizons of participants. It can be used as an easy way to start a conversation or
+```bash
+pip install -r requirements.txt
+```
 
+3. Set the token:
 
+```powershell
+$env:BOT_TOKEN="123456:ABC-DEF"
+```
+
+```bash
+export BOT_TOKEN="123456:ABC-DEF"
+```
+
+4. Start:
+
+```bash
+python main_ask_bot.py
+```
+
+## Structure
+
+- `main_ask_bot.py` — entry point and message handlers
+- `database/` — question banks (JSON) and loaders
+- `markups/` — reply keyboards
+
+## Notes
+
+The bot uses Aiogram 2.x (`executor.start_polling`). For Aiogram 3.x the entry point would need to be rewritten.
